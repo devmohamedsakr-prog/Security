@@ -1,0 +1,54 @@
+{
+  "name": "secure-fullstack-app",
+  "version": "1.0.0",
+  "description": "Enterprise full-stack security framework with .NET backend and multi-framework frontend",
+  "private": true,
+  "type": "module",
+  "author": "Development Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "workspaces": [
+    "backend",
+    "frontend/angular",
+    "frontend/react",
+    "frontend/nextjs",
+    "shared"
+  ],
+  "scripts": {
+    "install-all": "npm install && npm install -w backend && npm install -w frontend/angular && npm install -w frontend/react && npm install -w frontend/nextjs && npm install -w shared",
+    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend/react\"",
+    "dev:all": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend/angular\" \"npm run dev -w frontend/react\" \"npm run dev -w frontend/nextjs\"",
+    "build": "npm run build -w backend && npm run build -w frontend/angular && npm run build -w frontend/react && npm run build -w frontend/nextjs",
+    "test": "npm test -w backend && npm test -w frontend/angular && npm test -w frontend/react && npm test -w frontend/nextjs",
+    "test:watch": "concurrently \"npm test --watch -w backend\" \"npm test --watch -w frontend/angular\"",
+    "lint": "npm run lint -w backend && npm run lint -w frontend/angular && npm run lint -w frontend/react && npm run lint -w frontend/nextjs && npm run lint -w shared",
+    "lint:fix": "npm run lint:fix -w backend && npm run lint:fix -w frontend/angular && npm run lint:fix -w frontend/react && npm run lint:fix -w frontend/nextjs && npm run lint:fix -w shared",
+    "format": "prettier --write \"**/*.{ts,tsx,cs,json,md}\"",
+    "type-check": "npm run type-check -w backend && npm run type-check -w frontend/angular && npm run type-check -w frontend/react && npm run type-check -w frontend/nextjs",
+    "security-audit": "npm audit && npm audit -w backend && npm audit -w shared",
+    "docs:server": "python -m http.server 8080 --directory ./docs",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "db:reset": "npm run db:reset -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devmohamedsakr-prog/Security.git"
+  },
+  "bugs": {
+    "url": "https://github.com/devmohamedsakr-prog/Security/issues"
+  },
+  "homepage": "https://github.com/devmohamedsakr-prog/Security#readme"
+}
